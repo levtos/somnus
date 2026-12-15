@@ -80,3 +80,16 @@ Verbindlich; Details und Begründung in [#287](https://github.com/levtos/prisma/
 - Bettsensor: Couch und Bett unterscheiden, Couch-Schläfer ins Bett wecken.
 - Ende einer Folge als Schlafbeleg (gehört zu Fabula).
 - Schlafauswertung aus Apple Health: Vita ([control#81](https://github.com/Levtos/control/issues/81)).
+
+## 8. Plugin-Teil (Kaleido), Stand 16.12.2026
+Aufteilung (Benni 16.12.):
+- **Prisma** berechnet die Wahrheiten: Schlafzustand und Weckplan (Abschnitte 4–5).
+- **Somnus (Plugin)** ist die Oberfläche, in der Benni alles zu Schlaf und Wecken einstellt: Freigabezeiten, Weckzeiten und Ausnahmen, Mindestschlaf, Profile und Regeln, freie Tage (Musterliste), Bettschalter. Dazu trifft Somnus eigene Entscheidungen, die als **Signal** für andere Plugins herauskommen.
+- **Luma, Fabula, Umbra** führen die Folgen an ihren eigenen Geräten aus. Dazu gehören auch der Einschlafablauf (Medien, Fabula) und der Weckablauf (Licht, Luma; Rollo, Umbra).
+
+Bisher bekannte eigene Logik von Somnus:
+- **Couch-Wecken (Idee):** Ist Benni auf der Couch eingeschlafen, entscheidet Somnus, dass er geweckt werden soll, damit er ins Bett geht. Daraus entsteht ein Signal, auf das z. B. Luma und Fabula reagieren. Voraussetzung: Couch und Bett müssen unterscheidbar sein (z. B. Bettsensor).
+
+Technische Festlegungen (Claude):
+- Plugins sprechen nicht direkt miteinander (Kaleido). Ein Somnus-Signal wird deshalb über Prisma bereitgestellt: Entweder rechnet Prisma es aus, wenn nur Prisma-Eingänge nötig sind, oder Somnus meldet es über den vorgesehenen Rückkanal (Kaleido M1′) an Prisma.
+- Die Einstellungen bedient Benni nur in Somnus. Wo sie gespeichert werden, ist Technik. Liegen sie weiter in Prisma, braucht Somnus dafür eine Schreibberechtigung auf genau diese Parameter (heute liest Kaleido Prisma nur, K9). Das wird beim Plugin-Lastenheft gelöst und ändert nichts an prisma#286.

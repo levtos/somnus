@@ -3,7 +3,7 @@
 > Stand 16.12.2026 · Status: abgestimmt (Review [prisma#287](https://github.com/levtos/prisma/issues/287) Runde 1 abgeschlossen) · Umsetzung: [prisma#286](https://github.com/levtos/prisma/issues/286)
 
 ## 1. Einordnung
-Somnus ist **kein eigenes Kaleido-Plugin**. Die Logik lebt als Schlaf- und Weckbereich in **Prisma** (Bereich 4). Gebaut wird daher im Repo `levtos/prisma`. Dieses Repo enthält das Lastenheft und die Dokumentation zu Somnus (Entscheidung Benni 15.12.2026, [control#74](https://github.com/Levtos/control/issues/74)). Die Folgen von Schlaf (Licht, Rollo, Medien) übernehmen die Fach-Plugins Luma, Umbra und Fabula.
+Somnus wird ein **Kaleido-Plugin mit eigener Oberfläche** (Benni 16.12.2026, [control#74](https://github.com/Levtos/control/issues/74)). In Somnus stellt Benni Schlaf und Wecken ein; Somnus hat eigene Logiken. Die **Wahrheiten** (Schlafzustand, Weckplan) berechnet **Prisma** (Bereich 4). Dieses Dokument beschreibt bisher den **Prisma-Teil** (Umsetzung [prisma#286](https://github.com/levtos/prisma/issues/286)). Der Plugin-Teil (Oberfläche, eigene Logik) wird ergänzt. Die Folgen von Schlaf für Licht, Rollo und Medien übernehmen Luma, Umbra und Fabula.
 
 ## 2. Ziel
 Somnus erkennt, wann Benni schlafen geht, auch auf der Couch, wann er wach ist, und weckt ihn. Dieses Lastenheft schärft Bereich 4 nach den Entscheidungen vom 15./16.12. nach und schafft damit die Voraussetzung für Luma (E6, L6.2).
@@ -14,7 +14,7 @@ Somnus erkennt, wann Benni schlafen geht, auch auf der Couch, wann er wach ist, 
 - Tagesphasen M9.2 ([#266](https://github.com/levtos/prisma/issues/266)): Die Architektur ist freigegeben, die Umsetzung steht noch aus.
 - Luma wartet auf die Punkte 4 und 5 ([luma#19](https://github.com/levtos/luma/issues/19)).
 
-## 4. Anforderungen
+## 4. Anforderungen an Prisma (Bereich 4)
 **1. Freigabe des automatischen Pre-Sleep mit festen Uhrzeiten**
 - Abend vor einem Arbeitstag: ab **23:00**. Alle anderen Abende: ab **00:00**. Beide Werte sind Standardwerte und in der Oberfläche änderbar (G3).
 - Welcher Wert gilt, richtet sich nach dem **Betriebstag**. Ein Abend nach Mitternacht gehört zum Vortag; maßgeblich ist die Tagesart des Folgetags.
@@ -50,7 +50,7 @@ Somnus erkennt, wann Benni schlafen geht, auch auf der Couch, wann er wach ist, 
 
 **Nicht Teil dieses Issues**
 - Einschlafablauf (TV-Warnung, Medien aus, Ambient-Sounds): Fabula ([benni_media#28](https://github.com/Levtos/benni_media/issues/28)).
-- Eine eigene Somnus-Bedienseite in Kaleido; später ohne Umbau nachrüstbar.
+- Das Somnus-Plugin selbst (Oberfläche, eigene Logik): folgt als eigener Teil dieses Lastenhefts.
 - Ideen, nicht beschlossen: Bettsensor (Couch und Bett unterscheiden, Couch-Schläfer ins Bett wecken), Ende einer Folge als Schlafbeleg (Fabula), Schlafauswertung aus Apple Health (Vita, [control#81](https://github.com/Levtos/control/issues/81)).
 - Änderungen an `benni-core-state`, Media Apply und an der Legacy-Integration `benni_core_contracts`.
 

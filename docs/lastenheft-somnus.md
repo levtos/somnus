@@ -3,7 +3,7 @@
 > Stand 16.12.2026 · Status: abgestimmt (Review [prisma#287](https://github.com/levtos/prisma/issues/287) Runde 1 abgeschlossen) · Umsetzung: [prisma#286](https://github.com/levtos/prisma/issues/286)
 
 ## 1. Einordnung
-Somnus wird ein **Kaleido-Plugin mit eigener Oberfläche** (Benni 16.12.2026, [control#74](https://github.com/Levtos/control/issues/74)). In Somnus stellt Benni Schlaf und Wecken ein; Somnus hat eigene Logiken. Die **Wahrheiten** (Schlafzustand, Weckplan) berechnet **Prisma** (Bereich 4). Dieses Dokument beschreibt bisher den **Prisma-Teil** (Umsetzung [prisma#286](https://github.com/levtos/prisma/issues/286)). Der Plugin-Teil (Oberfläche, eigene Logik) wird ergänzt. Die Folgen von Schlaf für Licht, Rollo und Medien übernehmen Luma, Umbra und Fabula.
+Somnus ist ein **Kaleido-Plugin** und **führt Regie** über Einschlaf- und Weckabläufe (Benni 16.12.2026, [control#74](https://github.com/Levtos/control/issues/74)). In Somnus stellt Benni alles rund um Schlaf und Wecken ein. Die **Wahrheiten** (Schlafzustand, Weckplan, Fristen) berechnet **Prisma** (Bereich 4). Die Geräte gehören den Fach-Plugins Fabula, Luma und Umbra; sie setzen die Anforderungen von Somnus um. Abschnitte 2–6 beschreiben den **Prisma-Teil** (Umsetzung [prisma#286](https://github.com/levtos/prisma/issues/286)), Abschnitt 8 den **Plugin-Teil**.
 
 ## 2. Ziel
 Somnus erkennt, wann Benni schlafen geht, auch auf der Couch, wann er wach ist, und weckt ihn. Dieses Lastenheft schärft Bereich 4 nach den Entscheidungen vom 15./16.12. nach und schafft damit die Voraussetzung für Luma (E6, L6.2).
@@ -49,7 +49,7 @@ Somnus erkennt, wann Benni schlafen geht, auch auf der Couch, wann er wach ist, 
 - Eine Schlafnacht entspricht dem **Betriebstag** (Beginn Frühmorgen bis Beginn Frühmorgen des Folgetags). Es gibt keine eigene zweite Grenze.
 
 **Nicht Teil dieses Issues**
-- Einschlafablauf (TV-Warnung, Medien aus, Ambient-Sounds): Fabula ([benni_media#28](https://github.com/Levtos/benni_media/issues/28)).
+- Einschlaf- und Weckablauf: Regie im Somnus-Plugin (Abschnitt 8), Umsetzung an den Geräten durch Fabula, Luma und Umbra. ~~Einschlafablauf bei Fabula~~ (15.12.) ist abgelöst.
 - Das Somnus-Plugin selbst (Oberfläche, eigene Logik): folgt als eigener Teil dieses Lastenhefts.
 - Ideen, nicht beschlossen: Bettsensor (Couch und Bett unterscheiden, Couch-Schläfer ins Bett wecken), Ende einer Folge als Schlafbeleg (Fabula), Schlafauswertung aus Apple Health (Vita, [control#81](https://github.com/Levtos/control/issues/81)).
 - Änderungen an `benni-core-state`, Media Apply und an der Legacy-Integration `benni_core_contracts`.
@@ -81,15 +81,39 @@ Verbindlich; Details und Begründung in [#287](https://github.com/levtos/prisma/
 - Ende einer Folge als Schlafbeleg (gehört zu Fabula).
 - Schlafauswertung aus Apple Health: Vita ([control#81](https://github.com/Levtos/control/issues/81)).
 
-## 8. Plugin-Teil (Kaleido), Stand 16.12.2026
-Aufteilung (Benni 16.12.):
-- **Prisma** berechnet die Wahrheiten: Schlafzustand und Weckplan (Abschnitte 4–5).
-- **Somnus (Plugin)** ist die Oberfläche, in der Benni alles zu Schlaf und Wecken einstellt: Freigabezeiten, Weckzeiten und Ausnahmen, Mindestschlaf, Profile und Regeln, freie Tage (Musterliste), Bettschalter. Dazu trifft Somnus eigene Entscheidungen, die als **Signal** für andere Plugins herauskommen.
-- **Luma, Fabula, Umbra** führen die Folgen an ihren eigenen Geräten aus. Dazu gehören auch der Einschlafablauf (Medien, Fabula) und der Weckablauf (Licht, Luma; Rollo, Umbra).
+## 8. Plugin-Teil (Kaleido): Somnus führt Regie
+> Architektur freigegeben von Benni am 16.12.2026 (Variante 1). Die Freigabe betrifft Architektur und Dokumentation, nicht die Implementierung. Sie ersetzt die Fassung vom 15.12. („Einschlafablauf bei Fabula“).
 
-Bisher bekannte eigene Logik von Somnus:
-- **Couch-Wecken (Idee):** Ist Benni auf der Couch eingeschlafen, entscheidet Somnus, dass er geweckt werden soll, damit er ins Bett geht. Daraus entsteht ein Signal, auf das z. B. Luma und Fabula reagieren. Voraussetzung: Couch und Bett müssen unterscheidbar sein (z. B. Bettsensor).
+### 8.1 Zuständigkeiten
+| Komponente | Verantwortung |
+|---|---|
+| **Prisma** | Alleinige Wahrheitsinstanz: Schlafzustand, Weckplan, Mindestschlaf, Fristen. Prüft, was tatsächlich ausgeführt wurde. |
+| **Somnus** | Fachliche Regie: was wann und in welcher Reihenfolge passieren soll, beim Einschlafen und beim Wecken, einschließlich aller zugehörigen Einstellungen. Bedienoberfläche für alles rund um Schlaf und Wecken. |
+| **Kaleido** | Plattform, ein Besitzer je Gerät, Ausführung und Protokoll. **Keine fachliche Konfliktentscheidung** (P0.2). |
+| **Fabula, Luma, Umbra** | Wie die gewünschte Aktion an den eigenen Geräten umgesetzt wird, in eigener Verantwortung und unter Einhaltung der eigenen Schutzregeln. |
+| **Vita** | Apple-Health-Schlafdaten und gesundheitliche Langzeitauswertung ([control#81](https://github.com/Levtos/control/issues/81)). |
 
-Technische Festlegungen (Claude):
-- Plugins sprechen nicht direkt miteinander (Kaleido). Ein Somnus-Signal wird deshalb über Prisma bereitgestellt: Entweder rechnet Prisma es aus, wenn nur Prisma-Eingänge nötig sind, oder Somnus meldet es über den vorgesehenen Rückkanal (Kaleido M1′) an Prisma.
-- Die Einstellungen bedient Benni nur in Somnus. Wo sie gespeichert werden, ist Technik. Liegen sie weiter in Prisma, braucht Somnus dafür eine Schreibberechtigung auf genau diese Parameter (heute liest Kaleido Prisma nur, K9). Das wird beim Plugin-Lastenheft gelöst und ändert nichts an prisma#286.
+### 8.2 Architekturregeln
+1. Alle schlafbezogenen Abläufe und ihre zeitlichen Einstellungen liegen in Somnus und sind über die Somnus-Oberfläche einstellbar (G3).
+2. Somnus besitzt keine Geräte und spricht nicht direkt mit anderen Plugins. Seine Anforderungen gibt es über Prisma aus (8.3). Das besitzende Plugin liest sie dort wie jede andere Wahrheit.
+3. Prisma bleibt die einzige Quelle für Schlafzustand, Weckplan und Zustandsfristen. Somnus rechnet diese Logik nicht nach.
+4. Die Fach-Plugins behalten ihre Schutzregeln, z. B. Lumas Hard-Off beim Schlafbeginn, Nachtweg und manuelle Ausnahmen. Eine Anforderung von Somnus hebt keine Schutzregel auf.
+5. Durch die neue Verteilung geht keine bestehende Funktion und keine Schutzregel verloren. Was heute der Alt-Weg kann (TV-Warnung vor Fristende, Verlängerung, Medien aus, Ambient-Sounds), wird in die Regie von Somnus übernommen.
+
+### 8.3 Voraussetzung: Rückkanal M1′ (Plugin → Prisma)
+Somnus braucht den in Kaleido vorgesehenen, noch nicht gebauten Rückkanal zu Prisma (Kaleido K4/K9, M1′). Er muss abbilden können:
+- **Gültigkeit** einer Anforderung (ab wann, bis wann) und ihre **Rücknahme**,
+- **Neustartverhalten**: Nach einem Neustart wird neu berechnet, alte Einmalaktionen werden nicht nachgespielt (Grundsatz K7),
+- die strikte Trennung von **gewünscht** (Anforderung von Somnus), **ausgeführt** (Rückmeldung des Sendewegs) und **tatsächlich eingetreten** (geprüft durch Prisma). Ein Wunsch gilt nie als ausgeführt.
+
+### 8.4 Eigene Logiken von Somnus
+- **Einschlafmanagement:** Einschlaftimer, Warnung vor Fristende, Verlängerung, Medien aus, Einschlafgeräusche. Die Fristen selbst kommen aus Prisma; Somnus entscheidet, was daraus folgt.
+- **Weckmanagement:** individuell einstellbarer Weckablauf (z. B. Musik, Licht, Rollo und deren Reihenfolge), ausgelöst vom Weckplan in Prisma.
+- **Schlafprotokoll:** Anzeige erkannter Schlafzeiten, Episoden, Weckzeiten und Unterbrechungen aus Prisma.
+- **Wecker-Oberfläche:** Weckprofile, Kalenderübersicht, Ausnahmen, Mindestschlaf und alle schlafbezogenen Einstellungen. Wo die Werte gespeichert werden, ist Technik. Liegen sie in Prisma, braucht Somnus Schreibrechte auf genau diese Parameter (heute liest Kaleido Prisma nur, K9).
+- **Schlafplatz / Couch-Wecken: Ausbauidee.** Couch und Bett unterscheiden und Benni gezielt wecken, damit er ins Bett geht. Dafür fehlt noch ein zuverlässiger Sensor.
+
+### 8.5 Abgleich mit anderen Lastenheften
+- **Luma:** Das Wecklicht ([luma#19](https://github.com/levtos/luma/issues/19), L6.2) folgt den Weckschritten von Somnus. Lumas Schutzregeln (R1 Sleep, R7, Nachtweg) bleiben unverändert.
+- **Fabula:** führt die Medien-Anforderungen von Somnus aus ([benni_media#28](https://github.com/Levtos/benni_media/issues/28)). Die Regie liegt bei Somnus.
+- **Umbra:** führt Rollo-Anforderungen von Somnus aus, wird im Umbra-Lastenheft berücksichtigt.

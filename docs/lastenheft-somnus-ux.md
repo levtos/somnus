@@ -33,6 +33,10 @@ Somnus übernimmt die gewählte Darstellung von Kaleido (Poppy One oder Graphit,
 | Morgen um 05:55 Uhr wecke ich dich, weil du arbeitest.<br>[Tag ansehen] · [Warum?]<br>[Monat] [Regeln] [Einstellungen]<br>Abläufe · Verlauf | Morgen um 05:55 Uhr wecke ich dich, weil du arbeitest.<br>[Tag ansehen] · [Warum?] | [Monat] [Regeln] [Einstellungen]<br>Abläufe · Verlauf |
 | **Mehr** · Herkunft des Zustands und Frist | **Mehr unter beiden Spalten** · Herkunft des Zustands und Frist | |
 
+![Heute – Desktop, hell](ux/mockups/heute-hell.png)
+
+[Desktop dunkel](ux/mockups/heute-dunkel.png) · [Handy hell](ux/mockups/heute-handy.png)
+
 Ganz oben stehen der aktuelle Zustand und ein Satz zum nächsten Wecken. Die vier Zustände heißen „Du bist wach“, „Du machst dich bereit zum Schlafen“ (Vor-Schlaf), „Du schläfst“ und „Du wachst gerade auf“. Bei einer Vermutung steht etwa „Du machst dich wohl bereit zum Schlafen.“ Beginn und verbleibende Zeit erscheinen nur, wenn Prisma sie kennt.
 
 > Morgen um 05:55 Uhr wecke ich dich, weil du arbeitest.
@@ -56,6 +60,10 @@ Ganz oben stehen der aktuelle Zustand und ein Satz zum nächsten Wecken. Die vie
 | **Oben** · Mai 2026 · [Zurück] [Heute] [Weiter] | **Kopf über beide Spalten** · Mai 2026 · [Zurück] [Heute] [Weiter] | |
 | Tagesliste mit Datum, Tagesart, Zeit und Grund<br>[Tag öffnen] · Auswahl und Tagesgrund | Monatsraster mit Tagesart, Zeit und Grund | Gewählter Tag · [Tag öffnen] |
 | **Mehr** · Weitere Gründe und Abdeckung des Monats | **Mehr unter beiden Spalten** · Weitere Gründe und Abdeckung des Monats | |
+
+![Mein Monat – Desktop, hell](ux/mockups/monat-hell.png)
+
+[Desktop dunkel](ux/mockups/monat-dunkel.png) · [Handy hell](ux/mockups/monat-handy.png)
 
 „Zurück“, „Heute“ und „Weiter“ wechseln den Zeitraum. Jeder Tag zeigt Datum, Tagesart, Uhrzeit oder „Kein Wecken“ und einen kurzen Grund. Auf schmalen Bildschirmen darf die Darstellung untereinander stehen. Heute, Auswahl und „Nur für diesen Tag“ sind unterscheidbar. Die Beispiele zeigen voneinander unabhängige Tage im Mai 2026.
 
@@ -86,6 +94,10 @@ Prisma unterscheidet Arbeitstag, Wochenende, Feiertag, Urlaub, Krank und Abwesen
 | Bisher 09:30 Uhr · Mindestschlaf<br>[Zeit wählen] [Wecken auslassen]<br>[Wieder nach Plan]<br>[Zur Vorschau] · [Zurück] | Bisher 09:30 Uhr · Mindestschlaf<br>[Zeit wählen] [Wecken auslassen] | [Wieder nach Plan]<br>[Zur Vorschau] · [Zurück] |
 | **Mehr** · Zeitumstellung und Wirkung der Ausnahme | **Mehr unter beiden Spalten** · Zeitumstellung und Wirkung der Ausnahme | |
 
+![Nur für diesen Tag – Desktop, hell](ux/mockups/tag-hell.png)
+
+[Desktop dunkel](ux/mockups/tag-dunkel.png) · [Handy hell](ux/mockups/tag-handy.png)
+
 Oben stehen Wochentag, Datum, bisheriger Plan und Grund. „Zeit wählen“ schlägt die geplante Zeit vor, sonst eine noch gültige Zeit aus Prisma. „Wecken auslassen“ braucht keine Uhrzeit. Es gilt immer nur eine der beiden Ausnahmen für dieses Datum. „Wieder nach Plan“ hebt sie auf und zeigt vorab den jetzt gültigen Plan, auch wenn dieser inzwischen geändert wurde. Andere Tage und die Regel bleiben unangetastet.
 
 Eine Handzeit gewinnt für ihr Datum auch gegen einen gewöhnlichen Kalenderhinweis zum Auslassen, Terminkonflikte, die Freigabe ab Frühmorgen und den Mindestschlaf. Sie gewinnt auch gegen „Abwesend“: Ohne Handzeit zeigt die Tagesansicht an solchen Tagen „Kein Wecken – du bist nicht zu Hause“. Mit Handzeit, etwa nach früherer Rückkehr, gilt die gewählte Zeit (Bennis Entscheidung vom 15.12.2026: eine von Hand gesetzte Weckzeit gilt immer). Geweckt wird trotzdem nur aus dem Schlaf zu Hause. Bei Bedarf steht vor der Bestätigung bei Bedarf „Ich wecke dich um 03:00 Uhr, auch wenn du erst kurz geschlafen hast.“ Das gilt auch bei fehlendem Kalender oder Schlafbeginn, solange Prisma die Eingabe bestätigen kann.
@@ -106,6 +118,10 @@ Eine Handzeit gewinnt für ihr Datum auch gegen einen gewöhnlichen Kalenderhinw
 | Regeln in Reihenfolge · An/Aus · Ziehen<br>[Bearbeiten] [Nach oben] [Nach unten]<br>Passender Beispieltag und Grund<br>[Zur Vorschau] | Regeln in Reihenfolge · An/Aus · Ziehen<br>[Bearbeiten] [Nach oben] [Nach unten] | Passender Beispieltag und Grund<br>[Zur Vorschau] |
 | **Mehr** · Sonderregeln und Entfernen | **Mehr unter beiden Spalten** · Sonderregeln und Entfernen | |
 
+![Regeln – Desktop, hell](ux/mockups/regeln-hell.png)
+
+[Desktop dunkel](ux/mockups/regeln-dunkel.png) · [Handy hell](ux/mockups/regeln-handy.png)
+
 **Grundriss · Regel anlegen**
 
 | Handy | Desktop links | Desktop rechts |
@@ -113,6 +129,10 @@ Eine Handzeit gewinnt für ihr Datum auch gegen einen gewöhnlichen Kalenderhinw
 | **Oben** · Regel anlegen · An/Aus | **Kopf über beide Spalten** · Regel anlegen · An/Aus | |
 | Wochentage mit Häkchen · [Alle Tage]<br>Sechs Tagesarten mit Häkchen<br>[Uhrzeit] oder [Kein Wecken]<br>Regel als Satz · [Zur Vorschau] [Zurück] | Wochentage mit Häkchen · [Alle Tage]<br>Sechs Tagesarten mit Häkchen | [Uhrzeit] oder [Kein Wecken]<br>Regel als Satz · [Zur Vorschau] [Zurück] |
 | **Mehr** · Name ändern und bestehende Zusatzbedingungen | **Mehr unter beiden Spalten** · Name ändern und bestehende Zusatzbedingungen | |
+
+![Regel anlegen – Desktop, hell](ux/mockups/regel-anlegen-hell.png)
+
+[Desktop dunkel](ux/mockups/regel-anlegen-dunkel.png) · [Handy hell](ux/mockups/regel-anlegen-handy.png)
 
 Die Liste zeigt je Regel einen vorlesbaren Satz, An/Aus und die Reihenfolge. Vorbelegt sind „An Arbeitstagen wecke ich dich um 05:55 Uhr“ und „An freien Tagen lasse ich dich mindestens so lange schlafen, wie du gewählt hast“. Die zweite Regel umfasst Wochenende, Feiertag, Urlaub und Krank. Bei der zweiten Regel stehen die freie Weckzeit und die Dauer aus Prisma direkt dabei. Eine neue Einrichtung braucht für beide einen konkreten Vorschlag. Die Beispielwerte 09:30 Uhr und acht Stunden in diesem Dokument legen dafür keinen neuen Standard fest. Vorhandene persönliche Werte haben Vorrang.
 
@@ -141,6 +161,10 @@ Bearbeiten, Ausschalten und Entfernen zeigen ihre Auswirkungen vorab. Bei leerer
 | **Oben** · Schlafen und Aufwachen | **Kopf über beide Spalten** · Schlafen und Aufwachen | |
 | Vor-Schlaf vor Arbeit und frei · Mindestschlaf<br>Urlaub, Krank, Abwesend · je Liste [Hinzufügen] [Ändern] [Entfernen]<br>Wecksignale · Schalter · [Wecksignale importieren]<br>[Zur Vorschau] | Vor-Schlaf vor Arbeit und frei · Mindestschlaf<br>Urlaub, Krank, Abwesend · je Liste [Hinzufügen] [Ändern] [Entfernen] | Wecksignale · Schalter · [Wecksignale importieren]<br>[Zur Vorschau] |
 | **Mehr** · Frühmorgen erklärt · Profile · Termine · freie Zeiträume · [Standard wiederherstellen] | **Mehr unter beiden Spalten** · Frühmorgen erklärt · Profile · Termine · freie Zeiträume · [Standard wiederherstellen] | |
+
+![Einstellungen – Desktop, hell](ux/mockups/einstellungen-hell.png)
+
+[Desktop dunkel](ux/mockups/einstellungen-dunkel.png) · [Handy hell](ux/mockups/einstellungen-handy.png)
 
 ### 5.1 Zeiten und Tagesarten
 
@@ -176,6 +200,10 @@ Bearbeiten, Ausschalten und Entfernen zeigen ihre Auswirkungen vorab. Bei leerer
 | **Oben** · Was ändert sich? | **Kopf über beide Spalten** · Was ändert sich? | |
 | Nur neue, geänderte und entfernte Punkte<br>Neue Reihenfolge, falls geändert<br>Folgen für betroffene Tage<br>[Speichern] [Zurück] [Verwerfen] | Nur neue, geänderte und entfernte Punkte<br>Neue Reihenfolge, falls geändert | Folgen für betroffene Tage<br>[Speichern] [Zurück] [Verwerfen] |
 | **Mehr** · Weitere betroffene Tage in Klartext | **Mehr unter beiden Spalten** · Weitere betroffene Tage in Klartext | |
+
+![Vorschau – Desktop, hell](ux/mockups/vorschau-hell.png)
+
+[Desktop dunkel](ux/mockups/vorschau-dunkel.png) · [Handy hell](ux/mockups/vorschau-handy.png)
 
 Vor dem Speichern sieht das Kind ausschließlich die Unterschiede und deren tatsächliche Folgen. Jeder geänderte Punkt erhält eine Zeile. Beispiele für verschiedene Änderungen:
 
@@ -225,6 +253,10 @@ Jede betroffene Ansicht nennt in einem verständlichen Satz die Lage und den nä
 | [Vor-Schlaf starten] [Schlafen] oder [Länger wach bleiben]<br>Einschlafen · Warnung · Medien · Regen<br>Aufwachen · Musik · Licht · Rollo · Schrittstatus<br>[Reihenfolge ändern] [Zur Vorschau] | [Vor-Schlaf starten] [Schlafen] oder [Länger wach bleiben]<br>Einschlafen · Warnung · Medien · Regen | Aufwachen · Musik · Licht · Rollo · Schrittstatus<br>[Reihenfolge ändern] [Zur Vorschau] |
 | **Mehr** · Vorlauf, Zeiten je Schritt und Gründe für Sperren | **Mehr unter beiden Spalten** · Vorlauf, Zeiten je Schritt und Gründe für Sperren | |
 
+![Einschlafen und Aufwachen – Desktop, hell](ux/mockups/ablaeufe-hell.png)
+
+[Desktop dunkel](ux/mockups/ablaeufe-dunkel.png) · [Handy hell](ux/mockups/ablaeufe-handy.png)
+
 Beim Einschlafen zeigt Somnus die verbleibende Zeit und den nächsten Schritt. Ein manueller Start von Vor-Schlaf oder Schlaf ist als bewusste Aktion erkennbar. „Länger wach bleiben“ verlängert den Vor-Schlaf. Die Warnung am Fernseher, ihr Vorlauf, Medien aus und Einschlafgeräusche wie Regen sind mit Zeiten und Reihenfolge einstellbar. Für das Aufwachen lassen sich etwa Musik, Licht und Rollo auswählen, verschieben und zeitlich am geplanten Weckbeginn ausrichten. Zu jedem Schritt ist erkennbar, wann er dran ist und ob er noch aussteht, angefragt, gesendet, bestätigt, verhindert, abgebrochen oder abgelaufen ist.
 
 **Abnahme**
@@ -243,6 +275,10 @@ Beim Einschlafen zeigt Somnus die verbleibende Zeit und den nächsten Schritt. E
 | **Oben** · Nacht auswählen · [Zurück] [Weiter] | **Kopf über beide Spalten** · Nacht auswählen · [Zurück] [Weiter] | |
 | Zustand · damals nächstes Wecken<br>Zeitfolge mit Schlaf und Unterbrechungen<br>Geplant und tatsächlich aufgewacht<br>[Warum?] | Zustand · damals nächstes Wecken<br>Zeitfolge mit Schlaf und Unterbrechungen | Geplant und tatsächlich aufgewacht<br>[Warum?] |
 | **Mehr** · Gründe und einzelne Schritte der gewählten Nacht | **Mehr unter beiden Spalten** · Gründe und einzelne Schritte der gewählten Nacht | |
+
+![Meine Nächte – Desktop, hell](ux/mockups/naechte-hell.png)
+
+[Desktop dunkel](ux/mockups/naechte-dunkel.png) · [Handy hell](ux/mockups/naechte-handy.png)
 
 Eine Nacht zeigt als zusammenhängenden Verlauf, wann und warum sich etwas geändert hat. Oben stehen Zustand und nächstes Wecken zum betrachteten Zeitpunkt. Darunter folgen Einschlafen, Unterbrechungen, geplantes und tatsächliches Aufwachen. „Warum?“ zeigt bei Bedarf die zugehörigen Schritte mit verständlichen Gründen. Die Schlafnacht reicht vom Beginn des Frühmorgens bis zum nächsten Beginn des Frühmorgens.
 

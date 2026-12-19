@@ -1,6 +1,6 @@
 # Somnus · UX-Lastenheft für Schlaf und Wecken
 
-Stand 19.12.2026 · Entwurf zur Prüfung · Die Entscheidung in § 10 bleibt Benni vorbehalten.
+Stand 19.12.2026 · Entwurf zur Prüfung · Bennis Entscheidung vom 19.12.2026 ist in § 10 festgehalten.
 
 ## 1. Ziele und Geltung
 
@@ -17,7 +17,21 @@ Somnus ist die Bedienoberfläche in Kaleido und führt Regie beim Einschlafen un
 - Auf dem Handy und mit der Tastatur sind dieselben Aufgaben möglich. Nach „Zurück“ bleibt der gewählte Tag oder die bearbeitete Regel im Blick. Änderungen gelten erst nach § 6. Sofortaktionen wie „Länger wach bleiben“ sind klar als solche erkennbar.
 - **Übergreifende Abnahme** – Ein Kind der Zielgruppe findet ohne Erklärung die nächste Weckzeit samt Grund, lässt nur morgen aus, stellt den Plan wieder her und legt eine Montagsregel an. Es kann vor dem Speichern sagen, was sich ändert. Eine technische Eingabe oder Hilfe bei einem dieser Schritte verfehlt das Ziel.
 
+### So liest du die Grundrisse
+
+Die Skizzen folgen [Kaleido UX-01](https://github.com/Levtos/kaleido/issues/8), [PR #9](https://github.com/Levtos/kaleido/pull/9) und dem [UI-Kit](https://github.com/Levtos/kaleido/blob/main/docs/ux/README.md). Auf dem Handy öffnet das Menü die Modulauswahl als Dialog. Am Desktop steht links die einklappbare Modulleiste. In beiden Breiten liegen die waagerechten Reiter über dem Inhalt. Die Skizzen zeigen den Inhalt darunter. Lies jede Spalte von oben nach unten. „Links“ und „Rechts“ liegen am Desktop nebeneinander. Eckige Klammern markieren Schaltflächen.
+
+Somnus übernimmt die gewählte Darstellung von Kaleido (Poppy One oder Graphit, System/Hell/Dunkel). Eine Hauptüberschrift, ruhige Flächen und feine Trennlinien gliedern die Seite. Glas bleibt auf die Navigation beschränkt. Einfarbige Lucide-Symbole stehen beim Statuswort. Listen, Tabellen, Dialoge, Zeitfelder, Häkchen, Schalter und Hinweise folgen dem UI-Kit. Hinweise zu Fehlern oder Sperren stehen direkt bei der betroffenen Aktion und bleiben auch bei geschlossenem „Mehr“ sichtbar.
+
 ## 2. Startseite · „Heute“
+
+**Grundriss · Heute**
+
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Du bist wach • seit 07:10 | **Kopf über beide Spalten** · Du bist wach • seit 07:10 | |
+| Morgen um 05:55 Uhr wecke ich dich, weil du arbeitest.<br>[Tag ansehen] · [Warum?]<br>[Monat] [Regeln] [Einstellungen]<br>Abläufe · Verlauf | Morgen um 05:55 Uhr wecke ich dich, weil du arbeitest.<br>[Tag ansehen] · [Warum?] | [Monat] [Regeln] [Einstellungen]<br>Abläufe · Verlauf |
+| **Mehr** · Herkunft des Zustands und Frist | **Mehr unter beiden Spalten** · Herkunft des Zustands und Frist | |
 
 Ganz oben stehen der aktuelle Zustand und ein Satz zum nächsten Wecken. Die vier Zustände heißen „Du bist wach“, „Du machst dich bereit zum Schlafen“ (Vor-Schlaf), „Du schläfst“ und „Du wachst gerade auf“. Bei einer Vermutung steht etwa „Du machst dich wohl bereit zum Schlafen.“ Beginn und verbleibende Zeit erscheinen nur, wenn Prisma sie kennt.
 
@@ -35,6 +49,14 @@ Ganz oben stehen der aktuelle Zustand und ein Satz zum nächsten Wecken. Die vie
 
 ### 3.1 „Mein Monat“
 
+**Grundriss · Mein Monat**
+
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Mai 2026 · [Zurück] [Heute] [Weiter] | **Kopf über beide Spalten** · Mai 2026 · [Zurück] [Heute] [Weiter] | |
+| Tagesliste mit Datum, Tagesart, Zeit und Grund<br>[Tag öffnen] · Auswahl und Tagesgrund | Monatsraster mit Tagesart, Zeit und Grund | Gewählter Tag · [Tag öffnen] |
+| **Mehr** · Weitere Gründe und Abdeckung des Monats | **Mehr unter beiden Spalten** · Weitere Gründe und Abdeckung des Monats | |
+
 „Zurück“, „Heute“ und „Weiter“ wechseln den Zeitraum. Jeder Tag zeigt Datum, Tagesart, Uhrzeit oder „Kein Wecken“ und einen kurzen Grund. Auf schmalen Bildschirmen darf die Darstellung untereinander stehen. Heute, Auswahl und „Nur für diesen Tag“ sind unterscheidbar. Die Beispiele zeigen voneinander unabhängige Tage im Mai 2026.
 
 | Tag | Tagesart | Wecken | Warum? |
@@ -43,20 +65,30 @@ Ganz oben stehen der aktuelle Zustand und ein Satz zum nächsten Wecken. Die vie
 | Sa, 9. Mai | Wochenende | 09:30 Uhr, vorläufig | Du darfst länger schlafen. |
 | Do, 14. Mai | Feiertag | 08:00 Uhr | Du hast die Zeit gewählt. |
 | Mo, 18. Mai | Urlaub | Kein Wecken | Du lässt diesen Tag aus. |
-| Di, 19. Mai | Krank | Noch offen | Dein Kalender fehlt gerade. |
+| Di, 19. Mai | Krank | 10:00 Uhr | Du hast für Krankheit 10:00 Uhr gewählt. |
+| Mi, 20. Mai | Abwesend | Kein Wecken | Du bist nicht zu Hause. |
 
-„Urlaub“ und „Krank“ sind hier Gründe für einen freien Tag, soweit Prisma sie sicher meldet. Fehlt die Unterscheidung, steht „Freier Tag“. Bei mehreren Gründen zeigt „Warum?“ die von Prisma gemeldeten Gründe und die ausschlaggebende Entscheidung. Private Termintitel bleiben verborgen. Vorläufige Zeiten bleiben erkennbar, bis der Schlafbeginn feststeht. Bei Verschiebung über Mitternacht stehen ursprünglicher Tag und tatsächliches Weckdatum zusammen.
+Prisma unterscheidet Arbeitstag, Wochenende, Feiertag, Urlaub, Krank und Abwesend. Fehlt eine verlässliche Tagesart, steht „Noch offen“. Bei „Abwesend“ steht schon im Plan „Kein Wecken – du bist nicht zu Hause“, auch wenn eine Regel eine Uhrzeit vorsieht. Bei mehreren Gründen zeigt „Warum?“ die von Prisma gemeldeten Gründe und die ausschlaggebende Entscheidung. Private Termintitel bleiben verborgen. Vorläufige Zeiten bleiben erkennbar, bis der Schlafbeginn feststeht. Bei Verschiebung über Mitternacht stehen ursprünglicher Tag und tatsächliches Weckdatum zusammen.
 
 **Abnahme**
 
+- Bei drei Wochen mit einem passenden ganztägigen Reiseeintrag zeigt jeder betroffene Tag „Abwesend“ und „Kein Wecken“. Auch bei ausgefallener Anwesenheitserkennung startet kein automatischer Vor-Schlaf. „Heute“ überspringt diese Tage beim nächsten Wecktermin. Der erste Tag nach der Reise folgt wieder seinem eigenen Plan.
 - In einem Monat mit 31 Tagen sind auch der erste und letzte Tag erreichbar. Beim Monatswechsel bleiben Lücken ausdrücklich offen. Ein Monat ohne Termine kann trotzdem Arbeitstage und Weckzeiten haben.
 - Bei gleichem Ergebnis zeigen Start und Monat dieselbe Uhrzeit und denselben Grund. Eine Verschiebung durch Mindestschlaf erscheint am ursprünglichen Tag mit dem neuen Ziel und erzeugt keinen zweiten Wecker.
 
 ### 3.2 „Nur für diesen Tag“
 
+**Grundriss · Nur für diesen Tag**
+
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Samstag, 9. Mai · Wochenende | **Kopf über beide Spalten** · Samstag, 9. Mai · Wochenende | |
+| Bisher 09:30 Uhr · Mindestschlaf<br>[Zeit wählen] [Wecken auslassen]<br>[Wieder nach Plan]<br>[Zur Vorschau] · [Zurück] | Bisher 09:30 Uhr · Mindestschlaf<br>[Zeit wählen] [Wecken auslassen] | [Wieder nach Plan]<br>[Zur Vorschau] · [Zurück] |
+| **Mehr** · Zeitumstellung und Wirkung der Ausnahme | **Mehr unter beiden Spalten** · Zeitumstellung und Wirkung der Ausnahme | |
+
 Oben stehen Wochentag, Datum, bisheriger Plan und Grund. „Zeit wählen“ schlägt die geplante Zeit vor, sonst eine noch gültige Zeit aus Prisma. „Wecken auslassen“ braucht keine Uhrzeit. Es gilt immer nur eine der beiden Ausnahmen für dieses Datum. „Wieder nach Plan“ hebt sie auf und zeigt vorab den jetzt gültigen Plan, auch wenn dieser inzwischen geändert wurde. Andere Tage und die Regel bleiben unangetastet.
 
-Eine Handzeit gewinnt für ihr Datum auch gegen „Kein Wecken“ aus dem Kalender, Terminkonflikte, früheste Weckzeit und Mindestschlaf. Vor Bestätigung steht bei Bedarf „Ich wecke dich um 03:00 Uhr, auch wenn du erst kurz geschlafen hast.“ Das gilt auch bei fehlendem Kalender oder Schlafbeginn, solange Prisma die Eingabe bestätigen kann.
+Eine Handzeit gewinnt für ihr Datum auch gegen einen gewöhnlichen Kalenderhinweis zum Auslassen, Terminkonflikte, die Freigabe ab Frühmorgen und den Mindestschlaf. „Abwesend“ ist eine eigene Schutzbedingung nach § 10. Solange sie gilt, zeigt auch die Tagesansicht „Kein Wecken – du bist nicht zu Hause“. Wenn das Wecken zulässig ist, steht vor der Bestätigung bei Bedarf „Ich wecke dich um 03:00 Uhr, auch wenn du erst kurz geschlafen hast.“ Das gilt auch bei fehlendem Kalender oder Schlafbeginn, solange Prisma die Eingabe bestätigen kann.
 
 **Abnahme**
 
@@ -66,12 +98,28 @@ Eine Handzeit gewinnt für ihr Datum auch gegen „Kein Wecken“ aus dem Kalend
 
 ## 4. Regeln · „Wann soll ich dich wecken?“
 
-Die Liste zeigt je Regel einen vorlesbaren Satz, An/Aus und die Reihenfolge. Vorbelegt sind „An Arbeitstagen wecke ich dich um 05:55 Uhr“ und „An freien Tagen lasse ich dich mindestens so lange schlafen, wie du gewählt hast“. Bei der zweiten Regel stehen die freie Weckzeit und die Dauer aus Prisma direkt dabei. Eine neue Einrichtung braucht für beide einen konkreten Vorschlag. Die Beispielwerte 09:30 Uhr und acht Stunden in diesem Dokument legen dafür keinen neuen Standard fest. Vorhandene persönliche Werte haben Vorrang.
+**Grundriss · Regeln**
+
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Wann soll ich dich wecken? · [Regel anlegen] | **Kopf über beide Spalten** · Wann soll ich dich wecken? · [Regel anlegen] | |
+| Regeln in Reihenfolge · An/Aus · Ziehen<br>[Bearbeiten] [Nach oben] [Nach unten]<br>Passender Beispieltag und Grund<br>[Zur Vorschau] | Regeln in Reihenfolge · An/Aus · Ziehen<br>[Bearbeiten] [Nach oben] [Nach unten] | Passender Beispieltag und Grund<br>[Zur Vorschau] |
+| **Mehr** · Sonderregeln und Entfernen | **Mehr unter beiden Spalten** · Sonderregeln und Entfernen | |
+
+**Grundriss · Regel anlegen**
+
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Regel anlegen · An/Aus | **Kopf über beide Spalten** · Regel anlegen · An/Aus | |
+| Wochentage mit Häkchen · [Alle Tage]<br>Sechs Tagesarten mit Häkchen<br>[Uhrzeit] oder [Kein Wecken]<br>Regel als Satz · [Zur Vorschau] [Zurück] | Wochentage mit Häkchen · [Alle Tage]<br>Sechs Tagesarten mit Häkchen | [Uhrzeit] oder [Kein Wecken]<br>Regel als Satz · [Zur Vorschau] [Zurück] |
+| **Mehr** · Name ändern und bestehende Zusatzbedingungen | **Mehr unter beiden Spalten** · Name ändern und bestehende Zusatzbedingungen | |
+
+Die Liste zeigt je Regel einen vorlesbaren Satz, An/Aus und die Reihenfolge. Vorbelegt sind „An Arbeitstagen wecke ich dich um 05:55 Uhr“ und „An freien Tagen lasse ich dich mindestens so lange schlafen, wie du gewählt hast“. Die zweite Regel umfasst Wochenende, Feiertag, Urlaub und Krank. Bei der zweiten Regel stehen die freie Weckzeit und die Dauer aus Prisma direkt dabei. Eine neue Einrichtung braucht für beide einen konkreten Vorschlag. Die Beispielwerte 09:30 Uhr und acht Stunden in diesem Dokument legen dafür keinen neuen Standard fest. Vorhandene persönliche Werte haben Vorrang.
 
 **„Regel anlegen“** öffnet einen vorausgefüllten Entwurf. Der Name ergibt sich aus der Auswahl und kann geändert werden.
 
 1. „An welchen Tagen?“ bietet Häkchen für Montag bis Sonntag und „Alle Tage“.
-2. „Was für ein Tag ist es?“ bietet Häkchen für Arbeitstag und freien Tag sowie die von Prisma unterstützten Unterteilungen nach § 10. Innerhalb einer Gruppe reicht ein Treffer. Beide Gruppen müssen passen.
+2. „Was für ein Tag ist es?“ bietet sechs einzelne Häkchen für Arbeitstag, Wochenende, Feiertag, Urlaub, Krank und Abwesend. Mindestens ein gewählter Wochentag und eine gewählte Tagesart müssen passen. Bei „Abwesend“ erklärt ein Hinweis „Wenn du nicht zu Hause bist, wecke ich dich nicht.“ Bei gemischter Auswahl gilt die Uhrzeit nur für die übrigen passenden Tage.
 3. „Um wie viel Uhr?“ öffnet ein Uhrzeitfeld. Alternativ lässt sich „Kein Wecken“ wählen. An/Aus bestimmt, ob die Regel mitmacht. Ein Satz liest die Auswahl vor, etwa „Montags wecke ich dich um 07:00 Uhr, wenn du arbeitest.“
 4. Ziehen oder „Nach oben“ und „Nach unten“ ändern die Reihenfolge. Unter den eingeschalteten Regeln gewinnt im Zielbild die erste passende Regel. Die Anzeige erklärt „Diese Regel steht weiter oben.“ Prisma berücksichtigt danach die gültigen Kalender- und Schutzregeln sowie den Vorrang der Tagesausnahme.
 
@@ -80,22 +128,32 @@ Bearbeiten, Ausschalten und Entfernen zeigen ihre Auswirkungen vorab. Bei leerer
 **Abnahme**
 
 - Eine Montagsregel für Arbeitstage trifft weder einen freien Montag noch einen Dienstag. Bei zwei Treffern wechseln nach dem Verschieben die maßgebliche Regel und das Beispiel im Plan. Ausschalten erhält die Auswahl.
-- In einer neuen Einrichtung ergibt ein gewöhnlicher Arbeitstag ohne weitere Einflüsse tatsächlich 05:55 Uhr. Eine wirksame Grenze von 06:00 darf nie unbemerkt eine andere Zeit liefern. Bei einem bestehenden eigenen Grenzwert zeigt die Vorschau dessen Wirkung und bietet die getrennte Änderung unter „Frühestens wecken“ an.
+- Ein gewöhnlicher Arbeitstag ohne weitere Einflüsse ergibt 05:55 Uhr. Automatisches Wecken ist ab Beginn des Frühmorgens am Weckdatum erlaubt. Beginnt er um 05:35 Uhr, wird eine Regel für 05:00 Uhr frühestens um 05:35 Uhr wirksam. 05:55 Uhr bleibt 05:55 Uhr. Eine Handzeit um 03:00 Uhr bleibt von der Grenze unberührt.
+- Bei gleichem Wochentag sind etwa 09:00 Uhr im Urlaub und 10:00 Uhr bei Krankheit getrennt wählbar. Auch die oberste Regel mit allen sechs Häkchen löst bei „Abwesend“ kein Wecken aus.
 - Ein freier Tag mit späterem Schlafbeginn zeigt die Verschiebung samt Grund. Ohne bekannten Beginn gibt es keine erfundene Mindestschlafrechnung. Die Regel lässt sich vollständig ohne Formeln oder Prioritätszahlen anlegen.
 
 ## 5. Einstellungen · „Schlafen und Aufwachen“
 
-### 5.1 Zeiten und freie Tage
+**Grundriss · Einstellungen**
 
-- „Ab wann darf deine Schlafenszeit beginnen?“ hat zwei Uhrzeitfelder. Vor einem Arbeitstag gilt zunächst 23:00 Uhr am Vorabend, vor einem freien Tag 00:00 Uhr am Wecktag. Ein Beispiel mit beiden Daten erklärt Mitternacht. Das ist die früheste automatische Freigabe. Der Fernseher muss an, der PC aus und die Person sicher zu Hause sein. Die Freigabe endet mit dem Frühmorgen. Eine fehlende Tagesphase verhindert einen neuen automatischen Start. Die Knöpfe bleiben jederzeit nutzbar.
-- „Wie lange möchtest du mindestens schlafen?“ zeigt Stunden und Minuten. Gezählt wird ab dem ersten tatsächlichen Einschlafen dieser Schlafepisode, auch am Wochenende, Feiertag, im Urlaub und bei Krankheit. Die Zeit der Vorbereitung zählt nicht mit. „Mehr“ enthält die früheste automatische Weckzeit, Weckprofile, Zeit für das Fertigmachen, Umgang mit frühen Terminen, Kalenderhinweise und von Hand eingetragene freie Zeiträume. Diese Zeiträume ändern keinen Termin.
-- „Woran erkenne ich freie Tage?“ zeigt eine gemeinsame Liste mit „Hinzufügen“, „Ändern“ und „Entfernen“. Vorbelegt sind „enthält Urlaub“ und „enthält Krank“. Ein einfaches Wort genügt. Gesucht wird im Namen ganztägiger Termine. Ein Treffer genügt. Bei vorhandenen Mustern erklärt „Ein Stern steht für beliebigen Text“ die Bedeutung. Eigene Suchmuster bleiben erhalten. Gleiche Wörter mit anderer Großschreibung oder äußeren Leerzeichen erscheinen nur einmal.
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Schlafen und Aufwachen | **Kopf über beide Spalten** · Schlafen und Aufwachen | |
+| Vor-Schlaf vor Arbeit und frei · Mindestschlaf<br>Urlaub, Krank, Abwesend · je Liste [Hinzufügen] [Ändern] [Entfernen]<br>Wecksignale · Schalter · [Wecksignale importieren]<br>[Zur Vorschau] | Vor-Schlaf vor Arbeit und frei · Mindestschlaf<br>Urlaub, Krank, Abwesend · je Liste [Hinzufügen] [Ändern] [Entfernen] | Wecksignale · Schalter · [Wecksignale importieren]<br>[Zur Vorschau] |
+| **Mehr** · Frühmorgen erklärt · Profile · Termine · freie Zeiträume · [Standard wiederherstellen] | **Mehr unter beiden Spalten** · Frühmorgen erklärt · Profile · Termine · freie Zeiträume · [Standard wiederherstellen] | |
+
+### 5.1 Zeiten und Tagesarten
+
+- „Ab wann darf deine Schlafenszeit beginnen?“ hat zwei Uhrzeitfelder. Vor einem Arbeitstag gilt zunächst 23:00 Uhr am Vorabend, vor einem freien Tag 00:00 Uhr am Wecktag. Ein Beispiel mit beiden Daten erklärt Mitternacht. Das ist die früheste automatische Freigabe. Der Fernseher muss an, der PC aus und die Person sicher zu Hause sein. Bei „Abwesend“ entfällt der automatische Start unabhängig vom Anwesenheitssignal. Die Freigabe endet mit dem Frühmorgen. Eine fehlende Tagesphase verhindert einen neuen automatischen Start. Die Knöpfe bleiben jederzeit nutzbar.
+- „Wie lange möchtest du mindestens schlafen?“ zeigt Stunden und Minuten. Gezählt wird ab dem ersten tatsächlichen Einschlafen dieser Schlafepisode, auch am Wochenende, Feiertag, im Urlaub und bei Krankheit. Die Zeit der Vorbereitung zählt nicht mit. Unter „Mehr“ steht „Ich wecke dich frühestens, wenn der Frühmorgen beginnt.“ Diese Erklärung ersetzt das Uhrzeitfeld für die Untergrenze. Dort stehen außerdem Weckprofile, Zeit für das Fertigmachen, Umgang mit frühen Terminen, Kalenderhinweise und von Hand eingetragene freie Zeiträume. Diese Zeiträume ändern keinen Termin.
+- „Woran erkenne ich den Tag?“ zeigt drei getrennte Suchlisten für „Urlaub“, „Krank“ und „Abwesend“, jeweils mit „Hinzufügen“, „Ändern“ und „Entfernen“. Für Urlaub und Krank sind „enthält Urlaub“ und „enthält Krank“ vorbelegt. Unter „Abwesend“ steht etwa „Füge ein Wort für Reisen hinzu, bei denen du nicht zu Hause bist.“ Ein einfaches Wort genügt. Gesucht wird im Namen ganztägiger Termine. Ein Treffer genügt. Bei vorhandenen Mustern erklärt „Ein Stern steht für beliebigen Text“ die Bedeutung. Eigene Suchmuster bleiben erhalten. Gleiche Wörter mit anderer Großschreibung oder äußeren Leerzeichen erscheinen je Liste nur einmal.
 
 **Abnahme**
 
 - Freitag vor einem freien Samstag zeigt Samstag 00:00 Uhr. Sonntag vor einem Arbeitsmontag zeigt Sonntag 23:00 Uhr. Allein das Erreichen der Uhrzeit startet keinen Vor-Schlaf. Bei einem leeren Zeitfenster steht „Wähle eine frühere Zeit, damit du noch vor dem Ende des Frühmorgens starten kannst.“
 - Bei beispielhaft acht Stunden und Einschlafen um 02:00 Uhr an einem gewöhnlichen freien Tag ist 10:00 Uhr die früheste automatische Zeit. Bei Zeitumstellung zählen tatsächlich vergangene Stunden. Ein erneuter Schlafknopfdruck verschiebt den Schlafbeginn nicht.
-- „Krank“ als ganztägiger Termin macht den Tag frei, ein kurzer Arzttermin mit demselben Wort nicht. Bei mehrtägiger Abwesenheit bleibt der erste Tag nach ihrem Ende unberührt. Ein früherer Standard „Urlaub“ wird einmalig um „Krank“ ergänzt. Ein eigenes Suchwort bleibt bei Übernahme allein erhalten. Nach Entfernen des letzten Eintrags erklärt die Vorschau, dass Wochenenden und Feiertage frei bleiben, die Erkennung über Suchwörter aber entfällt. Leer bleibt auch nach Neustart leer.
+- „Krank“ als ganztägiger Termin macht den Tag frei, ein kurzer Arzttermin mit demselben Wort nicht. Bei mehrtägiger Abwesenheit bleibt der erste Tag nach ihrem Ende unberührt. Beim Wechsel von der alten Standardliste landen „Urlaub“ und „Krank“ jeweils in ihrer Liste. Fehlte im alten Standard „Krank“, wird es einmalig ergänzt. Eigene Suchwörter bleiben erhalten. Bei unklarer Zuordnung fragt die Vorschau, zu welcher Liste das Wort gehört. Beim Leeren einer Liste erklärt sie, dass nur diese Erkennung entfällt. Die übrigen Listen, Wochenenden und Feiertage bleiben erhalten. Leer bleibt auch nach Neustart leer.
+- Steht „Auslandsreise“ in der Liste „Abwesend“, sperrt der passende ganztägige Termin Wecken und automatischen Vor-Schlaf. Ein kurzer Termin mit diesem Wort tut das nicht. Urlaub zu Hause allein löst diese Sperre ebenfalls nicht aus.
 
 ### 5.2 „Woran merke ich, dass du wach bist?“
 
@@ -110,6 +168,14 @@ Bearbeiten, Ausschalten und Entfernen zeigen ihre Auswirkungen vorab. Bei leerer
 - Im Vor-Schlaf beendet die Dusche nichts. Schlaf-Fokus an ändert nichts. Fokus aus oder langes „An“ während Schlaf oder Aufwachen macht wach. Arbeitslicht braucht ein weiteres langes „An“ im Wachzustand. Ein kurzer Druck ändert keinen Schlafzustand.
 
 ## 6. Vorschau · „Was ändert sich?“
+
+**Grundriss · Vorschau**
+
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Was ändert sich? | **Kopf über beide Spalten** · Was ändert sich? | |
+| Nur neue, geänderte und entfernte Punkte<br>Neue Reihenfolge, falls geändert<br>Folgen für betroffene Tage<br>[Speichern] [Zurück] [Verwerfen] | Nur neue, geänderte und entfernte Punkte<br>Neue Reihenfolge, falls geändert | Folgen für betroffene Tage<br>[Speichern] [Zurück] [Verwerfen] |
+| **Mehr** · Weitere betroffene Tage in Klartext | **Mehr unter beiden Spalten** · Weitere betroffene Tage in Klartext | |
 
 Vor dem Speichern sieht das Kind ausschließlich die Unterschiede und deren tatsächliche Folgen. Jeder geänderte Punkt erhält eine Zeile. Beispiele für verschiedene Änderungen:
 
@@ -151,6 +217,14 @@ Jede betroffene Ansicht nennt in einem verständlichen Satz die Lage und den nä
 
 ### 8.1 „Einschlafen und Aufwachen“
 
+**Grundriss · Einschlafen und Aufwachen**
+
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Aktueller Zustand · Restzeit · nächster Schritt | **Kopf über beide Spalten** · Aktueller Zustand · Restzeit · nächster Schritt | |
+| [Vor-Schlaf starten] [Schlafen] oder [Länger wach bleiben]<br>Einschlafen · Warnung · Medien · Regen<br>Aufwachen · Musik · Licht · Rollo · Schrittstatus<br>[Reihenfolge ändern] [Zur Vorschau] | [Vor-Schlaf starten] [Schlafen] oder [Länger wach bleiben]<br>Einschlafen · Warnung · Medien · Regen | Aufwachen · Musik · Licht · Rollo · Schrittstatus<br>[Reihenfolge ändern] [Zur Vorschau] |
+| **Mehr** · Vorlauf, Zeiten je Schritt und Gründe für Sperren | **Mehr unter beiden Spalten** · Vorlauf, Zeiten je Schritt und Gründe für Sperren | |
+
 Beim Einschlafen zeigt Somnus die verbleibende Zeit und den nächsten Schritt. Ein manueller Start von Vor-Schlaf oder Schlaf ist als bewusste Aktion erkennbar. „Länger wach bleiben“ verlängert den Vor-Schlaf. Die Warnung am Fernseher, ihr Vorlauf, Medien aus und Einschlafgeräusche wie Regen sind mit Zeiten und Reihenfolge einstellbar. Für das Aufwachen lassen sich etwa Musik, Licht und Rollo auswählen, verschieben und zeitlich am geplanten Weckbeginn ausrichten. Zu jedem Schritt ist erkennbar, wann er dran ist und ob er noch aussteht, angefragt, gesendet, bestätigt, verhindert, abgebrochen oder abgelaufen ist.
 
 **Abnahme**
@@ -161,6 +235,14 @@ Beim Einschlafen zeigt Somnus die verbleibende Zeit und den nächsten Schritt. E
 - „Das Fenster ist offen – schließe es, wenn du das Rollo senken möchtest“ erklärt eine Sperre. Ein gesendeter Wunsch belegt keine Bewegung. Nach Abbruch, Fristende oder Neustart werden alte Warnungen und Einmalaktionen nicht nachgespielt.
 
 ### 8.2 „Meine Nächte“
+
+**Grundriss · Meine Nächte**
+
+| Handy | Desktop links | Desktop rechts |
+| --- | --- | --- |
+| **Oben** · Nacht auswählen · [Zurück] [Weiter] | **Kopf über beide Spalten** · Nacht auswählen · [Zurück] [Weiter] | |
+| Zustand · damals nächstes Wecken<br>Zeitfolge mit Schlaf und Unterbrechungen<br>Geplant und tatsächlich aufgewacht<br>[Warum?] | Zustand · damals nächstes Wecken<br>Zeitfolge mit Schlaf und Unterbrechungen | Geplant und tatsächlich aufgewacht<br>[Warum?] |
+| **Mehr** · Gründe und einzelne Schritte der gewählten Nacht | **Mehr unter beiden Spalten** · Gründe und einzelne Schritte der gewählten Nacht | |
 
 Eine Nacht zeigt als zusammenhängenden Verlauf, wann und warum sich etwas geändert hat. Oben stehen Zustand und nächstes Wecken zum betrachteten Zeitpunkt. Darunter folgen Einschlafen, Unterbrechungen, geplantes und tatsächliches Aufwachen. „Warum?“ zeigt bei Bedarf die zugehörigen Schritte mit verständlichen Gründen. Die Schlafnacht reicht vom Beginn des Frühmorgens bis zum nächsten Beginn des Frühmorgens.
 
@@ -180,10 +262,10 @@ Eine Nacht zeigt als zusammenhängenden Verlauf, wann und warum sich etwas geän
 | --- | --- |
 | Automatischer Vor-Schlaf | `before_workday`, `before_free_day` |
 | Zusätzliche Signale | `hot_water_enabled`, `floor_door_enabled`, `nintendo_enabled` |
-| Freie Tage | gemeinsame Liste `vacation_pattern` sowie `manual_holiday_intervals` |
+| Tagesarten | Drei getrennte Musterlisten für Urlaub, Krank und Abwesend anstelle der gemeinsamen Liste `vacation_pattern` sowie `manual_holiday_intervals`. Die Schreibrechte für die Listen umfassen nur Hinzufügen, Ändern und Entfernen von Suchmustern je Tagesart. |
 | Weckprofile | Für `weekday` und `weekend` nur `label`, `wake_time`, `wake_window_minutes`, `minimum_sleep_minutes`, `provisional_lead_minutes` |
-| Regeln | In `rules` anlegen, ändern, entfernen und sortieren. Bearbeitbar sind `name`, `enabled`, `weekdays`, `wake_time`, `action`, Reihenfolge über `priority` und die Tagesart-Auswahl. Das bisherige `on_holiday` allein deckt die gewünschte Auswahl nicht ab. Weitere bestehende Bedingungen bleiben erhalten. |
-| Automatische Planung | `wake_floor`, `routine_duration_minutes`, `calendar_conflict_behavior`, `calendar_skip_titles`, `calendar_wake_pattern`. Kalenderhinweise werden als einfache Wörter und Uhrzeiten bedient. |
+| Regeln | In `rules` anlegen, ändern, entfernen und sortieren. Bearbeitbar sind `name`, `enabled`, `weekdays`, `wake_time`, `action`, Reihenfolge über `priority` und die sechs einzeln wählbaren Tagesarten aus § 10. Das bisherige `on_holiday` allein deckt die gewünschte Auswahl nicht ab. Weitere bestehende Bedingungen bleiben erhalten. |
+| Automatische Planung | `routine_duration_minutes`, `calendar_conflict_behavior`, `calendar_skip_titles`, `calendar_wake_pattern`. Kalenderhinweise werden als einfache Wörter und Uhrzeiten bedient. |
 | Tagesausnahme, getrennt von Einstellungen | Für das gewählte lokale Datum eine Uhrzeit setzen, auslassen oder die Ausnahme widerrufen. Kein Zugriff auf interne Zeitberechnung, Kennungen oder Verbrauch. |
 
 - **Getrennte Aktionen** – Vor-Schlaf, Schlaf und Verlängerung bei Prisma anfordern. Für den Import nur die geprüfte Zuordnung unterstützter Wecksignale durch Prisma anstoßen. Kein allgemeines Ändern von Quellen, Geräten, Kalenderbindungen, Berechtigungen, Zuständen, Fristen oder vollständigen Parametersätzen. Die zeitliche Gestaltung der Ablaufschritte gehört Somnus. Die laufende Zustandsfrist gehört Prisma.
@@ -193,22 +275,27 @@ Eine Nacht zeigt als zusammenhängenden Verlauf, wann und warum sich etwas geän
 
 - Für mindestens 31 aufeinanderfolgende lokale Tage und jeden angezeigten Monat je Datum die Tagesart, erkennbare Gründe, Arbeits- oder Freistatus, passende Regel, Ausnahme, geplante und wirksame Zeit mit Datum oder bestätigtes Auslassen, Verschiebung, Konflikt, Vorläufigkeit und Datenqualität liefern. Nicht abgedeckte Tage einzeln kennzeichnen. Der bisher beschriebene 30-Tage-Horizont allein garantiert keinen vollständigen angezeigten Monat.
 - Nächstes Wecken mit Grund, geprüften Zeitraum, Kalenderabdeckung, letzten erfolgreichen Abruf, Gültigkeitsende und Fehler getrennt liefern. Keine Termininhalte für Erklärungen voraussetzen. Dieselbe Tagesart bestimmt automatischen Vor-Schlaf und Mindestschlaf.
-- Wirksame Vorgaben für die Ersteinrichtung liefern. 05:55 Uhr muss mit der automatischen Untergrenze vereinbar sein. Die bisherige Vorgabe 06:00 Uhr widerspricht diesem Ziel. Die freie Standardzeit und die Mindestdauer brauchen sinnvolle Vorgaben aus Prisma. Für Bestandsnutzer keine stillen Änderungen.
-- Wochentage und Tagesarten gemeinsam auswerten, Reihenfolge verbindlich berücksichtigen und Gewinner erklären. Die derzeitige Sammelkategorie „frei“ genügt für getrennte Gründe im Monat nur mit einer zusätzlichen begründeten Zuordnung. Kein Rückschluss aus einem Suchwort in Somnus.
+- Die automatische Weckuntergrenze ist der Beginn der zentralen Tagesphase „Frühmorgen“ am Weckdatum gemäß [M9.2, Prisma #266](https://github.com/Levtos/prisma/issues/266#issuecomment-7740721768). Sie ersetzt die feste Untergrenze (`wake_floor` entfällt als Schreibparameter). Die Jahrestabelle reicht von 04:12 bis 05:35 Uhr. Damit ist 05:55 Uhr durchgehend zulässig. Prisma legt bei unbekannter Phase den sicheren Rückfallwert fest und liefert die wirksame Grenze samt Grund. Somnus setzt keinen Ersatzwert. Handzeiten bleiben von beiden Grenzen unberührt. Für den automatischen Vor-Schlaf bleibt bei fehlender Phase der Start gesperrt.
+- Wirksame Vorgaben für die Ersteinrichtung liefern. Die freie Standardzeit und die Mindestdauer brauchen sinnvolle Vorgaben aus Prisma. Für Bestandsnutzer keine stillen Änderungen.
+- Prisma liefert je Datum die sechs Tagesarten Arbeitstag, Wochenende, Feiertag, Urlaub, Krank und Abwesend einzeln unterscheidbar und wertet Regeln nach diesen Tagesarten, Wochentagen und Reihenfolge aus. Es erklärt Treffer und Ergebnis auch bei Überschneidungen. Die drei Musterlisten gelten für ganztägige Termine im Hauptkalender. „Abwesend“ verhindert Wecken und automatischen Vor-Schlaf auch bei gleichzeitigem Urlaub oder fehlender Anwesenheitsmeldung. Die tatsächliche Anwesenheit bleibt zusätzlicher Schutz. Somnus leitet keine Tagesart selbst ab.
 - Die aufgeführten Änderungen und Einzelaktionen gezielt prüfen und bestätigen oder verständlich ablehnen. Vorschau und gespeicherter Plan müssen auf derselben Entscheidung beruhen. Zwischenzeitliche Änderungen erkennen. Beim Import ausschließlich zulässige Signalzuordnungen prüfen und deren Unterschiede mit lesbaren Namen melden.
 - Zustand, Herkunft, Verlässlichkeit, Episode, Beginn, ersten und letzten tatsächlichen Schlafbeginn, Frist, geplanten und tatsächlichen Weckbeginn, Restzeit, verpasste und verbrauchte Termine sowie Verlauf mit Gründen liefern. Nach Wiederherstellung keine neuen Eintritte erfinden. Neue Signale von alten Meldungen unterscheiden.
 - Wünsche und Rücknahmen den zuständigen Plugins zugänglich machen und Wirkung, Sperrgrund und Verfügbarkeit getrennt zurückmelden. Bei fehlendem Beleg bleibt die Wirkung unbekannt.
 
-## 10. Offene Entscheidung für Benni
+## 10. Entscheidung · Sechs Tagesarten
 
-**Soll eine Regel Urlaub und Krankheit unterscheiden können?** Die Anzeige eines bekannten Grundes im Monat ist unabhängig von dieser Entscheidung.
+[Benni, 19.12.2026](https://github.com/levtos/somnus/pull/1#issuecomment-7858194847) hat Variante B um „Abwesend“ erweitert. Die Regel kann jede Tagesart einzeln auswählen.
 
-| Variante | Was das Kind auswählt | Folge für Prisma und die Vorschau |
-| --- | --- | --- |
-| A · Zusammen | Ein Häkchen „Freier Tag“ umfasst auch Urlaub und Krankheit. Die Suche bleibt eine gemeinsame Liste. | Beide Fälle folgen bei sonst gleichen Bedingungen derselben Regel. Der Monat darf trotzdem den jeweiligen Grund nennen. Unterschiedliche Zeiten für diese beiden Fälle sind nur über andere Bedingungen oder einzelne Ausnahmen möglich. |
-| B · Getrennt | Unter „Freier Tag“ sind „Urlaub“ und „Krank“ einzeln wählbar. Beispiel „Im Urlaub um 09:00 Uhr, wenn ich krank bin um 10:00 Uhr“. | Prisma muss die Gründe zuverlässig unterscheiden, Suchwörter zuordnen und bei mehreren Treffern die wirksame Regel erklären. Bestehende gemeinsame Regeln müssen weiterhin beide Fälle erfassen. Unklare Altzuordnungen dürfen nicht still umgedeutet werden. |
+| Tagesart | Folge für den Plan |
+| --- | --- |
+| Arbeitstag | Standardmäßig um 05:55 Uhr wecken. |
+| Wochenende | Eigene Regel mit Mindestschlaf. |
+| Feiertag | Eigene Regel mit Mindestschlaf, auch unter der Woche. |
+| Urlaub | Eigene Regel mit Mindestschlaf, etwa um 09:00 Uhr. |
+| Krank | Eigene Regel mit Mindestschlaf, etwa um 10:00 Uhr. |
+| Abwesend | Du bist nicht zu Hause. Kein Wecken und kein automatischer Vor-Schlaf. |
 
-Beide Varianten behalten den Mindestschlaf an freien Tagen und die Handzeit als Ausnahme. Keine Variante ist gewählt.
+Die bisherigen gemeinsamen Regeln für freie Tage umfassen weiterhin Wochenende, Feiertag, Urlaub und Krank. „Abwesend“ wird über eine eigene Suchliste für ganztägige Termine erkannt. Dadurch ist schon vor einer Reise der Plan richtig. Ein Ausfall der Anwesenheitserkennung hebt die Sperre nicht auf. Umgekehrt ersetzt ein fehlender Kalendereintrag keine bestätigte Anwesenheit. Die Anwesenheitserkennung schützt weiterhin zusätzlich.
 
 ## 11. Grundlagen und Abgrenzung
 

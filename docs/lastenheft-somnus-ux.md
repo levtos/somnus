@@ -43,6 +43,16 @@ Ganz oben stehen der aktuelle Zustand und ein Satz zum nächsten Wecken. Die vie
 
 „Warum?“ zeigt die entscheidende Regel, Ausnahme oder Verschiebung in Alltagssprache. Tippen auf die Zeit öffnet genau diesen Tag. Ist morgen ausgelassen, bleiben Auslassung und nächster echter Wecktermin erkennbar. Ist der geprüfte Zeitraum leer, steht dort etwa „Bis zum 31. Mai wecke ich dich nicht, weil alle Regeln aus sind.“ Bei unklarer Planung gilt § 7. „Monat“, „Regeln“, „Einstellungen“, „Abläufe“ und „Verlauf“ sind direkt erreichbar.
 
+**Tagesleiste und Schlafzeilen.** Unter dem Kopf steht der gemeinsame Baustein „Tagesleiste“ aus dem Prisma-UX-Lastenheft §7.2a: Tagesphase jetzt, nächster Wechsel, Leiste Frühmorgen → Frühmorgen mit Sonnenauf- und -untergang, Jetzt-Strich mit Personenfigur, antippbare Phasen mit ‹ ›, [Alle 12 Phasen] [Warum?]. Darunter drei Schlafzeilen:
+
+| Zeile | Beispiel |
+| --- | --- |
+| Zustand | „Wach seit 07:04 Uhr · zuletzt als Schlaf erkannt 00:14–07:04 Uhr“ |
+| Vor-Schlaf | „Vor-Schlaf möglich · heute ab 23:00 Uhr · wenn die Bedingungen passen“ |
+| Nächstes Wecken | „Morgen um 05:55 Uhr · Arbeitstag“ |
+
+Die Personenfigur zeigt den Zustand an der Figur (zu Hause, weg, schläft) und ist für weitere Personen vorbereitet. Schlaf und Wecken je weitere Person sind noch nicht Teil von Somnus.
+
 **Abnahme**
 
 - Bei allen vier Zuständen erkennt das Kind auf den ersten Blick, was gerade passiert. Ein Wechsel und eine anderswo geänderte Weckzeit erscheinen ohne Neuladen.

@@ -88,7 +88,7 @@ Prisma unterscheidet Arbeitstag, Wochenende, Feiertag, Urlaub, Krank und Abwesen
 
 Oben stehen Wochentag, Datum, bisheriger Plan und Grund. „Zeit wählen“ schlägt die geplante Zeit vor, sonst eine noch gültige Zeit aus Prisma. „Wecken auslassen“ braucht keine Uhrzeit. Es gilt immer nur eine der beiden Ausnahmen für dieses Datum. „Wieder nach Plan“ hebt sie auf und zeigt vorab den jetzt gültigen Plan, auch wenn dieser inzwischen geändert wurde. Andere Tage und die Regel bleiben unangetastet.
 
-Eine Handzeit gewinnt für ihr Datum auch gegen einen gewöhnlichen Kalenderhinweis zum Auslassen, Terminkonflikte, die Freigabe ab Frühmorgen und den Mindestschlaf. „Abwesend“ ist eine eigene Schutzbedingung nach § 10. Solange sie gilt, zeigt auch die Tagesansicht „Kein Wecken – du bist nicht zu Hause“. Wenn das Wecken zulässig ist, steht vor der Bestätigung bei Bedarf „Ich wecke dich um 03:00 Uhr, auch wenn du erst kurz geschlafen hast.“ Das gilt auch bei fehlendem Kalender oder Schlafbeginn, solange Prisma die Eingabe bestätigen kann.
+Eine Handzeit gewinnt für ihr Datum auch gegen einen gewöhnlichen Kalenderhinweis zum Auslassen, Terminkonflikte, die Freigabe ab Frühmorgen und den Mindestschlaf. Sie gewinnt auch gegen „Abwesend“: Ohne Handzeit zeigt die Tagesansicht an solchen Tagen „Kein Wecken – du bist nicht zu Hause“. Mit Handzeit, etwa nach früherer Rückkehr, gilt die gewählte Zeit (Bennis Entscheidung vom 15.12.2026: eine von Hand gesetzte Weckzeit gilt immer). Geweckt wird trotzdem nur aus dem Schlaf zu Hause. Bei Bedarf steht vor der Bestätigung bei Bedarf „Ich wecke dich um 03:00 Uhr, auch wenn du erst kurz geschlafen hast.“ Das gilt auch bei fehlendem Kalender oder Schlafbeginn, solange Prisma die Eingabe bestätigen kann.
 
 **Abnahme**
 
